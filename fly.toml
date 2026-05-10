@@ -1,0 +1,28 @@
+# Fly.io app config. Deploy with: fly launch (first time) then fly deploy
+# Create a volume for persistent data: fly volumes create data --size 1 --region <region>
+# Stay within free $5/month credit: one shared-cpu-1x 512MB VM + 1GB volume
+
+app = "application-tracker"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  DATA_DIR = "/data"
+  NODE_ENV = "production"
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 1
+  processes = ["app"]
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"
+
+[mounts]
+  source = "data"
+  destination = "/data"
